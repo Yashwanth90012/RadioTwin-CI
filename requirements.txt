@@ -1,0 +1,5 @@
+-r requirements-core.txt
+sionna-rt==2.2.1
+mitsuba==3.9.1
+drjit==1.5.0
+-r requirements-console.txt

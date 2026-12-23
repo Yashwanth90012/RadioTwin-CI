@@ -1,0 +1,7 @@
+{
+  "schema": 1,
+  "loads": [1.0, 0.5, 0.25],
+  "patterns": ["rows", "columns"],
+  "model": {"max_iter": 100, "max_leaf_nodes": 15, "l2_regularization": 1.0, "early_stopping": false, "random_state": 42},
+  "policy": {"margin_db": 3, "dwell": 2, "switch_cost": 0.25}
+}
