@@ -44,6 +44,17 @@ private/
 .release-audit/
 docs/screenshots/
 /demo-output/
+/guard-output/
+/audit-output/
+/measured-output/
+/rc-output/
+/guard-output-initial/
+/aodt-local/
+*.parquet
+*.usd
+*.usda
+*.usdc
+*.usdz
 *.ply
 *.obj
 *.blend

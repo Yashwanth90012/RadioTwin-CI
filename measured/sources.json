@@ -1,0 +1,117 @@
+{
+  "energy": {
+    "doi": "10.5281/zenodo.17815388",
+    "title": "Performance Management Counters from Live 5G, 4G and 2G Radio Access Network",
+    "license": "CC BY 4.0",
+    "descriptor": "10.1038/s41597-026-07723-0",
+    "authors": [
+      "Lehoczký, Peter",
+      "Turcsány, Matúš",
+      "Krajčovičová, Laura",
+      "Zatroch, Filip",
+      "Kajan, Marcel",
+      "Galinski, Marek"
+    ],
+    "files": [
+      {
+        "filename": "README.md",
+        "size": 2312,
+        "checksum": "md5:092277c2bb7bd59a6635185456f3f406",
+        "url": "https://zenodo.org/api/records/17815388/files/README.md/content",
+        "sha256": "d42dc2aaf065dbd18f15bd2d997978430e7da4517801743c3ce1506d4d0d72f1"
+      },
+      {
+        "filename": "Dataset_01.zip",
+        "size": 8333223,
+        "checksum": "md5:cba4e8c2887c0d9382c6a63736fe5ad5",
+        "url": "https://zenodo.org/api/records/17815388/files/Dataset_01.zip/content",
+        "sha256": "e54a08b7df91526a02b3c214cd54bb42e0ddd938fe4d00e4e91ce44fc6c7abae"
+      }
+    ]
+  },
+  "mobility": {
+    "doi": "10.17632/khxgr6m8wz.1",
+    "title": "Mobility Dataset from a 7.2 O-RAN deployment",
+    "authors": [
+      "Merim Dzaferagic",
+      "Marco Ruffini"
+    ],
+    "license": "CC BY 4.0",
+    "inventory": "https://data.mendeley.com/public-api/datasets/khxgr6m8wz/files?folder_id=root&version=1",
+    "url": "https://data.mendeley.com/public-api/zip/khxgr6m8wz/download/1",
+    "files": [
+      {
+        "filename": "handover_events_1.txt",
+        "id": "f3b4ac26-4a1b-463d-8278-fc775d554873",
+        "size": 209926,
+        "sha256": "9000eb19a19a80373f4f1eae20b427a0c7b2bebeda7b617f727321bc05df496c"
+      },
+      {
+        "filename": "handover_events_2.txt",
+        "id": "58b5033c-3dd0-498e-b630-e0b04d24a66d",
+        "size": 287320,
+        "sha256": "bb907daf8e377203e3d7cffaf53ed097a702a0efba4612d2d30ae3d51dfb55d9"
+      },
+      {
+        "filename": "handover_events_3.txt",
+        "id": "79442865-9fa7-4acb-8ff1-eb5561762137",
+        "size": 1929168,
+        "sha256": "90d5ced50625286cc288f1e00844754cc0355cab67cb48a5cdc84f0a076d0279"
+      },
+      {
+        "filename": "handover_events_4.txt",
+        "id": "b500a78b-2262-449c-9f2e-22fada369db9",
+        "size": 947734,
+        "sha256": "5ac16b44c1a00b78d3767260a7c0fdf9475e4414e1d664513836c0b35b4a7077"
+      },
+      {
+        "filename": "handover_events_5.txt",
+        "id": "1d5c78fb-5881-4c58-bc00-3da7ec791903",
+        "size": 703758,
+        "sha256": "2bd2b1378dfc9f017f2e1fb1867cd3573af177f55fcdea1ca2c5bafc8cf087c2"
+      },
+      {
+        "filename": "handover_events_6.txt",
+        "id": "cb3e0b42-d2c2-4639-b815-43f8a8cbaaf5",
+        "size": 424947,
+        "sha256": "1acb75547efdd49d20e60bd9ea2a3e02130b36bda64888eff143ac72da4e2941"
+      },
+      {
+        "filename": "neigh_measurements_1.txt",
+        "id": "facee621-8ed3-44e8-89a1-67382018bc64",
+        "size": 245815400,
+        "sha256": "8d341958aed5d725ad4fd739b4c6c5842feb960015d0da49e259959bc6edd24f"
+      },
+      {
+        "filename": "neigh_measurements_2.txt",
+        "id": "0f7429d9-62d1-414f-a30b-84f137d6c62d",
+        "size": 11384737,
+        "sha256": "03846e8954224eccef7f53f0237a76c68938ac3c1c6fa2783d9ba24c993dcbfb"
+      },
+      {
+        "filename": "neigh_measurements_3.txt",
+        "id": "bd85f50d-5875-4ea6-878b-72542f73cee8",
+        "size": 15790689,
+        "sha256": "d47c1405a9ea74bfe76ef7501fca0a839fff20f8318b5fc9a81386d7d33dea2d"
+      },
+      {
+        "filename": "neigh_measurements_4.txt",
+        "id": "5c631047-9257-4681-940d-c971dd06ae3f",
+        "size": 12274814,
+        "sha256": "44bd8de9f4e8579844bc6c42b677f7b0980feff0fba7a8fc3261d793856f03a7"
+      },
+      {
+        "filename": "neigh_measurements_5.txt",
+        "id": "6958ccfe-0d89-4e84-91ee-274dfec362be",
+        "size": 8793907,
+        "sha256": "bd1f72120cadfa1d6ae3fad6d27af5c5ce0d61d04b2ff76054eda6dfd79be3a9"
+      },
+      {
+        "filename": "neigh_measurements_6.txt",
+        "id": "8d2ad3bc-b988-4ca6-8188-67d123554c53",
+        "size": 5671640,
+        "sha256": "452a42298d41ff8335d7bf06c79076eb2a9a52ad156a8c6c716be7289b59fa22"
+      }
+    ]
+  }
+}

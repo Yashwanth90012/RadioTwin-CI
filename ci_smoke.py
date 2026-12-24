@@ -9,6 +9,19 @@ REQUIRED = {"test_core.Smoke.test_"+name for name in (
       "test_release.Release.test_identifiers","test_demo.Demo.test_original_geometry"}
 if Path("demo-output").is_dir():
     REQUIRED.add("test_demo.Demo.test_demo_evidence")
+REQUIRED.update("test_guard.Guard.test_"+k for k in
+                ("routes","capacity","wake_and_causality","loss_direction"))
+REQUIRED.update("test_discovery.Discovery.test_"+k for k in
+                ("reduction_and_replay","deterministic_search","all_events"))
+REQUIRED.update("test_audit.Audit.test_"+k for k in
+                ("controls","integrity","replay","insufficient","invalid","limits"))
+if Path("demo-output").is_dir():
+    REQUIRED.update("test_measured.Measured.test_"+k for k in ("meters","order","accounting"))
+    REQUIRED.update("test_bridge.Bridge.test_"+k for k in ("domains","training","units","tamper"))
+if Path("rc-output/aggregate").exists():
+    REQUIRED.add("test_bridge.Bridge.test_scores")
+if Path("measured-output/study/manifest.json").is_file():
+    REQUIRED.add("test_measured.Measured.test_evidence")
 
 
 def cases(suite):

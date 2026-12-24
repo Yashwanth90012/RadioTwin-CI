@@ -1,19 +1,22 @@
 name: CPU smoke
-on: [push, pull_request]
+on: [push, pull_request, workflow_dispatch]
 permissions:
   contents: read
 jobs:
   smoke:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30
     env:
       OMP_NUM_THREADS: '1'
       OPENBLAS_NUM_THREADS: '1'
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: '3.12'
+      - run: python -m pip install --upgrade pip==26.3.1
       - run: python -m pip install -r requirements-core.txt
       - run: python ci_smoke.py
       - run: python -m pip install -r requirements-console.txt
@@ -32,3 +35,31 @@ jobs:
           python ci_smoke.py
           python verify_dashboard.py
           python verify_geometry.py
+      - name: Verify ChangeGuard and synthetic Parquet projections
+        run: |
+          python -c "import pyarrow.parquet"
+          python -m unittest discover -s tests -p test_aodt.py -v
+          python -m changeguard freeze
+          python -m changeguard benchmark
+          python -m changeguard search
+          python -m changeguard search --policy fixed
+          python verify_evidence.py
+          python verify_gate_cli.py
+          python verify_guard.py
+      - name: Replay the offline reliability challenge and check CLI outcomes
+        run: |
+          python -m changeguard.audit freeze
+          python -m changeguard.audit run
+          python -m changeguard.audit verify
+          python -m changeguard.audit controls
+          python -m changeguard.audit_report
+          python verify_audit.py
+      - name: Optional publisher data and exploratory calibration
+        if: github.event_name == 'workflow_dispatch'
+        run: |
+          python -m measured fetch
+          python -m measured run
+          python verify_measured.py
+          python bridge.py
+          python ci_smoke.py
+          python verify_review.py
