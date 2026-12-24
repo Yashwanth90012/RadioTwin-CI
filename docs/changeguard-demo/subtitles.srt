@@ -1,0 +1,309 @@
+1
+00:00:00,600 --> 00:00:05,182
+A radio goes quiet. For a few seconds,
+it looks like a good decision.
+
+2
+00:00:06,000 --> 00:00:11,239
+Then traffic jumps. Ten people need
+service, and the radio is still waking up.
+
+3
+00:00:12,000 --> 00:00:17,557
+In an autonomous RAN, a policy can cut
+modeled energy while users lose throughput.
+
+4
+00:00:18,000 --> 00:00:20,546
+Before rollout, can we find that failure,
+
+5
+00:00:20,546 --> 00:00:23,874
+reproduce it, and explain
+exactly who was affected?
+
+6
+00:00:25,000 --> 00:00:27,433
+This is RadioTwin CI, ChangeGuard.
+
+7
+00:00:27,433 --> 00:00:31,765
+An independent research prototype
+by Yashwanth Puligilla.
+
+8
+00:00:32,000 --> 00:00:37,785
+Sionna RT maps the district. We test
+both policies on identical traffic.
+
+9
+00:00:38,500 --> 00:00:41,695
+We search for regressions
+and replay the evidence.
+
+10
+00:00:41,695 --> 00:00:44,733
+Measured telemetry provides a separate check.
+
+11
+00:00:45,000 --> 00:00:48,040
+Here’s Prism District in
+the live Chromium console.
+
+12
+00:00:48,040 --> 00:00:51,239
+The buildings and three
+transmitters are synthetic.
+
+13
+00:00:51,500 --> 00:00:57,153
+The moving marker is a coverage scan. For the
+multi-user run, we switch to street paths.
+
+14
+00:00:58,500 --> 00:01:03,470
+I’ll compare always-on service with
+guarded sleep, using traffic seed 401.
+
+15
+00:01:04,500 --> 00:01:10,475
+Let’s add a six-second burst. Each of ten
+users requests ten extra megabits per second.
+
+16
+00:01:11,000 --> 00:01:17,002
+This starts a fresh CPU run. We trace the
+map, check the paths, then run both policies.
+
+17
+00:01:18,000 --> 00:01:22,770
+The replay check matches. Now follow
+tower two as the traffic changes.
+
+18
+00:01:23,500 --> 00:01:28,577
+At second twenty, the radio sleeps.
+Three seconds later it starts waking up.
+
+19
+00:01:29,500 --> 00:01:34,765
+Demand reaches 103 megabits per second.
+The candidate delivers just over fifteen.
+
+20
+00:01:35,000 --> 00:01:40,330
+Now compare the full forty-eight seconds.
+Even the baseline struggles with that burst.
+
+21
+00:01:41,000 --> 00:01:44,467
+It serves 54.44 percent of demand.
+
+22
+00:01:44,467 --> 00:01:48,237
+Guarded sleep serves 47.72 percent.
+
+23
+00:01:48,500 --> 00:01:54,266
+That’s about fifty-five additional megabits of
+rejected traffic. What did the policy save?
+
+24
+00:01:55,000 --> 00:01:59,376
+Modeled energy falls from
+4.53 to 4.36 watt-hours.
+
+25
+00:01:59,376 --> 00:02:02,235
+That’s a simulation result.
+
+26
+00:02:02,500 --> 00:02:06,526
+Fifth-percentile throughput stays
+at half a megabit per second.
+
+27
+00:02:06,526 --> 00:02:09,691
+Handovers rise from fourteen to seventeen.
+
+28
+00:02:10,000 --> 00:02:13,575
+Low SINR rises from one to eight user-seconds.
+
+29
+00:02:13,575 --> 00:02:16,743
+Two more user-seconds have no estimate.
+
+30
+00:02:17,000 --> 00:02:20,983
+Those are counted separately.
+Service interruptions also rise,
+
+31
+00:02:20,983 --> 00:02:22,740
+but remain within their limit.
+
+32
+00:02:23,000 --> 00:02:26,215
+Three checks fail. The served-demand loss alone
+
+33
+00:02:26,215 --> 00:02:29,703
+exceeds the two-percentage-point
+allowance. Reject.
+
+34
+00:02:30,000 --> 00:02:32,428
+Can we discover a failure automatically?
+
+35
+00:02:32,428 --> 00:02:36,232
+Here’s a separate challenge with
+an engineered quiet window.
+
+36
+00:02:36,500 --> 00:02:40,081
+Both searches get sixteen
+paired evaluations per trial.
+
+37
+00:02:40,081 --> 00:02:43,238
+The guided search extends promising idle gaps.
+
+38
+00:02:43,500 --> 00:02:49,289
+On this seed, guided search hits the service
+limit on attempt six. Random search misses.
+
+39
+00:02:50,000 --> 00:02:53,580
+Across this frozen family,
+guided found failures
+
+40
+00:02:53,580 --> 00:02:56,738
+in all twenty-four trials. Random found eleven.
+
+41
+00:02:57,000 --> 00:02:59,300
+That advantage depends on the scenario.
+
+42
+00:02:59,300 --> 00:03:02,763
+Now remove arrivals while
+preserving the same violation.
+
+43
+00:03:03,000 --> 00:03:09,171
+Five events shrink to one. User two loses
+service during wake-up. The timeline shows when.
+
+44
+00:03:10,000 --> 00:03:14,717
+Download the incident and keep its checksum
+separately for independent replay.
+
+45
+00:03:15,000 --> 00:03:20,762
+Next, real observations. These commercial
+counters come from an anonymized radio network.
+
+46
+00:03:21,000 --> 00:03:26,289
+We count each shared radio once, and the
+baseband once, per fifteen-minute interval.
+
+47
+00:03:27,000 --> 00:03:30,058
+Here’s equipment energy against traffic volume.
+
+48
+00:03:30,058 --> 00:03:33,083
+We can estimate consumption at a given load.
+
+49
+00:03:33,500 --> 00:03:37,465
+That cannot tell us how the network
+would respond to our sleep policy.
+
+50
+00:03:39,000 --> 00:03:45,268
+These O-RAN records let us predict the next
+reported SINR index from earlier measurements.
+
+51
+00:03:45,500 --> 00:03:48,909
+On the three later captures,
+linear regression slightly
+
+52
+00:03:48,909 --> 00:03:52,236
+beats both persistence and
+boosting on average error.
+
+53
+00:03:52,500 --> 00:03:55,690
+Uncertainty matters too.
+A narrow band that works
+
+54
+00:03:55,690 --> 00:03:58,878
+at familiar stations can
+miss badly at new ones.
+
+55
+00:04:00,000 --> 00:04:05,267
+The audit distinguishes three outcomes. An
+identical policy passes this single control.
+
+56
+00:04:05,500 --> 00:04:10,757
+A reproducible service breach is rejected.
+Changed evidence produces a different outcome.
+
+57
+00:04:11,000 --> 00:04:13,002
+The digest no longer matches.
+
+58
+00:04:13,002 --> 00:04:17,236
+The system withholds a decision
+rather than trusting the numbers.
+
+59
+00:04:17,500 --> 00:04:22,024
+At unfamiliar stations, the pooled
+band covers only sixty-nine percent.
+
+60
+00:04:22,024 --> 00:04:25,754
+Even doubling its width leaves
+one station below target.
+
+61
+00:04:26,000 --> 00:04:31,747
+Without local calibration, we withhold transfer.
+A measurement fit cannot approve a policy.
+
+62
+00:04:32,000 --> 00:04:35,694
+The AODT adapter validates configurations.
+
+63
+00:04:35,694 --> 00:04:39,751
+Worker and GPU simulation remain unverified.
+
+64
+00:04:40,000 --> 00:04:42,816
+RadioTwin CI brings
+simulation, measurements and
+
+65
+00:04:42,816 --> 00:04:46,756
+reproducible failure evidence
+together for offline review.
+
+66
+00:04:47,000 --> 00:04:52,604
+The next step is authorized operator lab
+validation, before any live network change.

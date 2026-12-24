@@ -1,0 +1,21 @@
+{
+  "study": "aggregate-01",
+  "evaluation": "exploratory",
+  "equipment": "Baseband 02 plus three shared sector RUs",
+  "interval_minutes": 15,
+  "load_unit": "MB",
+  "energy_unit": "Wh",
+  "training": "observational-1 train only, three sectors",
+  "calibration": "observational-1 cal, pooled and maximum site p90, plus maximum training leave-one-station-out p90",
+  "target": 0.90,
+  "min_calibration_sites": 10,
+  "min_ticks": 96,
+  "support_bin_mb": 500,
+  "min_local_stations": 5,
+  "require_station_calibration": true,
+  "synthetic_per_user_mbps": [0.1, 1, 3, 5],
+  "illustrative_sensitivity_factor": [0.75, 1, 1.25],
+  "measured_manifest_sha256": "1f64477a5a8d3f6fb0415212777a76ff90e6b3d74e1dd2463e5126462010b7a3",
+  "audit_index_sha256": "f60457fec19a6724eb7b127178baf59a46a05277bfc5b35ee6a06eef216e83d8",
+  "incident": "guided-00-06-reduced"
+}

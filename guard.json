@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "network": {
+    "seconds": 48, "users": 10, "wake_s": 3, "capacity_mbps": 18.0,
+    "bandwidth_mhz": 10.0, "awake_w": 105.0, "sleep_w": 14.0,
+    "waking_w": 130.0, "service_w": 42.0, "threshold_mbps": 2.0,
+    "quiet_s": 5, "reserve_db": 1.0
+  },
+  "max_loss": {
+    "served_pct": 2.0, "p05_mbps": 0.15, "interruption_ue_s": 3,
+    "low_ue_s": 6, "missing_ue_s": 0, "handovers": 8, "energy_wh": 0.5
+  },
+  "geometry_seeds": [2101, 2102, 2103, 2104],
+  "traffic_seeds": [401, 509, 617],
+  "search": {"trials": 8, "budget": 12, "seed": 8100}
+}

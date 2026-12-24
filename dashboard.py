@@ -30,10 +30,26 @@ def main():
     st.sidebar.markdown("## :green[◈]　RadioTwin CI")
     demo = "--demo" in sys.argv or ("--archive" not in sys.argv and Path("demo-output").is_dir())
     root = Path("demo-output" if demo else "runs")
-    st.sidebar.caption("v1.0　 /　 FICTIONAL CITY" if demo else "WIRELESS RESEARCH　 /　 LOCAL")
-    page = st.sidebar.radio("Workspace",["Overview","Digital Twin","Benchmarks","Regression Gate"],
+    st.sidebar.caption("v2　 /　 OFFLINE RESEARCH")
+    page = st.sidebar.radio("Workspace",["Overview","Operator review","Digital Twin","Benchmarks","Regression Gate","ChangeGuard","Reliability Audit","Measured traces"],
                             label_visibility="collapsed")
     st.sidebar.divider()
+    if page=="Operator review":
+        from console_ui.release import show
+        show()
+        return
+    if page=="Measured traces":
+        from console_ui.measured import show
+        show()
+        return
+    if page=="Reliability Audit":
+        from console_ui.audit import show
+        show()
+        return
+    if page=="ChangeGuard":
+        from console_ui.guard import show_guard
+        show_guard()
+        return
     runs = {p.parent.name:p.parent for p in sorted(root.glob("*/manifest.json"),
                                                   key=lambda p:p.parent.name!="dev")}
     if demo and any(read(p/"manifest.json")["split"]!="synthetic" for p in runs.values()):

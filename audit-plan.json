@@ -1,0 +1,35 @@
+{
+  "revision": "CG-audit-01",
+  "engine": "analytical-road-v1",
+  "network": {
+    "seconds": 40, "users": 9, "wake_s": 3, "capacity_mbps": 18.0,
+    "bandwidth_mhz": 10.0, "awake_w": 105.0, "sleep_w": 14.0,
+    "waking_w": 130.0, "service_w": 42.0, "threshold_mbps": 2.0,
+    "quiet_s": 5, "reserve_db": 1.0
+  },
+  "max_loss": {
+    "served_pct": 2.0, "p05_mbps": 0.15, "interruption_ue_s": 3,
+    "low_ue_s": 6, "missing_ue_s": 0, "handovers": 8, "energy_wh": 0.5
+  },
+  "controls": {
+    "seeds": [11103,11109,11123,11139],
+    "expected": {"identity":0,"safe_sleep":0,"starvation":1,"wake_loss":1,
+                 "missing":2,"changed_bytes":2,"inconsistent":2,"no_demand":2}
+  },
+  "challenge": {
+    "topologies":["avenue","triangle","diagonal"],
+    "geometry_seeds":[13001,13019,13043,13063],
+    "traffic_seeds":[15101,15121,15137],
+    "loads":["sparse","dense","ramp","burst"],
+    "profiles":[{"wake_s":1,"capacity_mbps":26},{"wake_s":5,"capacity_mbps":9}],
+    "candidates":["fixed","guarded"]
+  },
+  "search": {
+    "first_seed":19101,"trials":24,"budget":16,"quiet_s":8,"candidate":"guarded",
+    "gap_max":4,"target":"served_pct","reduction":"first hit per arm and seed, single deletion to fixed point",
+    "score":"longest consecutive idle T3 demand, plus served loss in percentage points",
+    "metric":"trial hit by budget; misses charged 16; two simulations per proposal",
+    "uncertainty":"Wilson 95% per arm; paired percentile bootstrap over seed pairs",
+    "bootstrap_seed":1732,"resamples":5000
+  }
+}
